@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Patrick+Hand+SC&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-main: 'Patrick Hand', 'Comic Sans MS', 'Segoe Print', cursive, sans-serif;
+  --font-hand: 'Kalam', 'Comic Sans MS', 'Segoe Print', cursive, sans-serif;
+  
+  --paper-bg: #fdfbf7;
+  --paper-dark: #e5e0d8;
+  --surface: #ffffff;
+  --surface-mint: #eaf1fb;
+  --surface-sun: #fff9c4;
+  --ink: #2d2d2d;
+  --ink-soft: #595959;
+  --accent: #ff4d4d;
+  --accent-ink: #2d5da1;
+  --border-ink: #2d2d2d;
+
+  --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-wobbly-md: 22px 40px 24px 35px / 35px 24px 32px 18px;
+  --radius-wobbly-sm: 18px 32px 21px 28px / 25px 18px 29px 20px;
+  
+  --shadow-hard: 4px 4px 0 0 var(--border-ink);
+  --shadow-hard-lg: 8px 8px 0 0 var(--border-ink);
+  --shadow-soft: 3px 3px 0 0 rgba(45, 45, 45, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-main);
+  background: radial-gradient(var(--paper-dark) 1.2px, transparent 1.2px), linear-gradient(180deg, #fffdf9 0%, var(--paper-bg) 100%);
+  background-size: 24px 24px, auto;
+  background-position: 0 0, 0 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, white);
+  color: #2d2d2d;
+}
+
+/* Hard Drop Shadows */
+.hard-shadow {
+  box-shadow: var(--shadow-hard);
+}
+
+.hard-shadow-lg {
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.hard-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--border-ink);
+}
+
+/* Wobbly Border Radius */
+.wobbly-box {
+  border-radius: var(--radius-wobbly);
+}
+
+.wobbly-md {
+  border-radius: var(--radius-wobbly-md);
+}
+
+.wobbly-sm {
+  border-radius: var(--radius-wobbly-sm);
+}
+
+/* Paper Grid background for panels */
+.paper-grid {
+  background-image: 
+    linear-gradient(rgba(45, 45, 45, 0.07) 1px, transparent 0),
+    linear-gradient(90deg, rgba(45, 45, 45, 0.07) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.field-grid {
+  background-image: 
+    radial-gradient(rgba(45, 45, 45, 0.08) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.56));
+  background-size: 20px 20px, auto;
+}
+
+/* Tape decoration */
+.tape {
+  position: absolute;
+  height: 20px;
+  border: 2px dashed var(--border-ink);
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.55) 8px,
+    rgba(229, 224, 216, 0.8) 0,
+    rgba(229, 224, 216, 0.8) 16px
+  ), #ece7df;
+  transform: rotate(-4deg);
+  box-shadow: var(--shadow-soft);
+  z-index: 10;
+}
+
+/* Sketch card with hover tilt */
+.sketch-card {
+  position: relative;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.sketch-card:hover {
+  transform: rotate(0.8deg) translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+/* Checkline with hand-drawn checkmark */
+.checkline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.checkline:before {
+  content: "✓";
+  margin-top: 0.05rem;
+  color: var(--accent);
+  font-weight: 900;
+  font-family: var(--font-hand);
+}
+
+/* Sketch button */
+.button-sketch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--border-ink);
+  border-radius: var(--radius-wobbly-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-main);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease-out, color 0.12s ease-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+.button-sketch:hover {
+  transform: translate(2px, 2px) rotate(0.4deg);
+  box-shadow: 2px 2px 0 0 var(--border-ink);
+}
+
+.button-sketch:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.button-sketch-primary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button-sketch-primary:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button-sketch-secondary {
+  background: var(--paper-dark);
+  color: var(--ink);
+}
+
+.button-sketch-secondary:hover {
+  background: var(--accent-ink);
+  color: #ffffff;
+}
+
+.button-sketch-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button-sketch-accent:hover {
+  background: #e63939;
+  color: #ffffff;
+}
+
+/* Scribble wavy underline */
+.scribble-underline {
+  display: inline-block;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+
+.scribble-underline-blue {
+  display: inline-block;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-ink);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3eee5;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #f3eee5;
+  border-radius: 14px;
+  background: #928d84;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b665d;
+}
